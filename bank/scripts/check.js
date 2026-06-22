@@ -1,12 +1,10 @@
 import {randomUUID} from "node:crypto"
-import dns from "node:dns";
 
 import { TelegramClient } from "./TelegramClient.js";
 import { BankClient } from "./BankClient.js";
 import { withLatency } from "./withLatency.js";
 import { getLogMessage } from "./getLogMessage.js";
 
-dns.setDefaultResultOrder('ipv6first');
 
 const alarmTelegramClient = new TelegramClient({
   chatId: process.env.ALARM_CHAT_ID,

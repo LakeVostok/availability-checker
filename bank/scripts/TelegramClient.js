@@ -1,3 +1,11 @@
+import { Agent, fetch } from 'undici';
+
+const ipv6Agent = new Agent({
+  connect: {
+    family: 6,
+  }
+});
+
 export class TelegramClient {
     #chatId;
     #botToken;
@@ -20,6 +28,7 @@ export class TelegramClient {
           headers: {
             'content-type': 'application/json'
           },
+          dispatcher: ipv6Agent,
         }
       ).catch(console.log)
     }
@@ -41,6 +50,7 @@ export class TelegramClient {
         {
           method: 'post',
           body: formData,
+          dispatcher: ipv6Agent,
         }
       ).catch(console.log)
     }
